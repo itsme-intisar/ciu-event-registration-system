@@ -1,0 +1,69 @@
+<%- include('partials/header', { title }) %>
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">YOUR ACTIVITY</p>
+            <h1>My registrations</h1>
+            <p class="muted">Events you have reserved a seat for.</p>
+        </div>
+    </section>
+
+    <% if (!registrations.length) { %>
+
+        <div class="empty">
+            You have not registered for any events yet.
+            <a href="/events">Explore events</a>.
+        </div>
+
+        <% } %>
+
+            <div class="event-grid">
+
+                <% registrations.forEach(reg=> { %>
+
+                    <article class="event-card">
+
+                        <div class="event-date">
+                            Registered <%= new Date(reg.createdAt).toLocaleDateString() %>
+                        </div>
+
+                        <% if (reg.event) { %>
+
+                            <h2>
+                                <%= reg.event.title %>
+                            </h2>
+
+                            <p>
+                                <strong>Date:</strong>
+                                <%= new Date(reg.event.date).toLocaleString() %>
+                            </p>
+
+                            <p>
+                                <strong>Venue:</strong>
+                                <%= reg.event.venue %>
+                            </p>
+
+                            <form method="POST" action="/events/<%= reg.event._id %>/cancel"
+                                onsubmit="return confirm('Cancel this registration?')">
+
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                                <button class="button danger" type="submit">
+                                    Cancel registration
+                                </button>
+
+                            </form>
+
+                            <% } else { %>
+
+                                <p>This event has been removed.</p>
+
+                                <% } %>
+
+                    </article>
+
+                    <% }) %>
+
+            </div>
+
+            <%- include('partials/footer') %>

@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+
+    <div class="page-heading">
+        <div>
+            <h1>Edit Registration</h1>
+            <p>Admin can change the registered student and event.</p>
+        </div>
+
+        <a href="/events/admin/registrations" class="btn">
+            Back to Registrations
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <h2>Registration Information</h2>
+
+        <% if (errors && errors.length> 0) { %>
+            <div class="alert alert-error">
+                <% errors.forEach(error=> { %>
+                    <p>
+                        <%= error.msg %>
+                    </p>
+                    <% }) %>
+            </div>
+            <% } %>
+
+                <form action="/events/admin/registrations/<%= registration._id %>/update" method="POST" data-validate>
+
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                    <div class="form-group">
+                        <label for="userId">Select Student</label>
+
+                        <select name="userId" id="userId" required>
+
+                            <% users.forEach(user=> { %>
+
+                                <option value="<%= user._id %>" <%=registration.user.toString()===user._id.toString()
+                                    ? 'selected' : '' %>
+                                    >
+                                    <%= user.name %> - <%= user.email %>
+                                </option>
+
+                                <% }) %>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventId">Select Event</label>
+
+                        <select name="eventId" id="eventId" required>
+
+                            <% events.forEach(event=> { %>
+
+                                <option value="<%= event._id %>" <%=registration.event.toString()===event._id.toString()
+                                    ? 'selected' : '' %>
+                                    <%= event.seatsRemaining===0 && registration.event.toString()
+                                        !==event._id.toString() ? 'disabled' : '' %>
+                                        >
+                                        <%= event.title %>
+                                            (Available Seats: <%= event.seatsRemaining %>)
+                                </option>
+
+                                <% }) %>
+
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary">
+                            Update Registration
+                        </button>
+
+                        <a href="/events/admin/registrations" class="btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+    </div>
+
+    <%- include('partials/footer') %>

@@ -1,0 +1,103 @@
+<%- include('partials/header', { title }) %>
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">EVENT INFORMATION</p>
+
+            <h1>
+                <%= event.title %>
+            </h1>
+
+            <p class="muted">
+                Complete information about this event.
+            </p>
+        </div>
+    </section>
+
+    <section class="auth-card wide">
+
+        <h2>Event Details</h2>
+
+        <p>
+            <strong>Event Name:</strong>
+            <%= event.title %>
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            <%= event.description || 'No description provided.' %>
+        </p>
+
+        <p>
+            <strong>Date & Time:</strong>
+            <%= new Date(event.date).toLocaleString() %>
+        </p>
+
+        <p>
+            <strong>Venue:</strong>
+            <%= event.venue %>
+        </p>
+
+        <p>
+            <strong>Total Seats:</strong>
+            <%= event.seatLimit %>
+        </p>
+
+        <p>
+            <strong>Available Seats:</strong>
+            <%= event.seatsRemaining %>
+        </p>
+
+        <hr>
+
+        <% if (currentUser && currentUser.role==='admin' ) { %>
+
+            <a class="button secondary" href="/events/admin/<%= event._id %>/edit">
+                Edit Event
+            </a>
+
+            <% } else if (isRegistered) { %>
+
+                <span class="pill">
+                    You are already registered.
+                </span>
+
+                <% } else if (event.seatsRemaining> 0 && new Date(event.date) >= new Date()) { %>
+
+                    <% if (currentUser) { %>
+
+                        <form action="/events/<%= event._id %>/register" method="POST">
+
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                            <button class="button" type="submit">
+                                Register Now
+                            </button>
+
+                        </form>
+
+                        <% } else { %>
+
+                            <a class="button" href="/login">
+                                Log in to Register
+                            </a>
+
+                            <% } %>
+
+                                <% } else { %>
+
+                                    <span class="pill unavailable">
+                                        Registration Unavailable
+                                    </span>
+
+                                    <% } %>
+
+                                        <br><br>
+
+                                        <a href="/events" class="button secondary">
+                                            Back to All Events
+                                        </a>
+
+    </section>
+
+    <%- include('partials/footer') %>

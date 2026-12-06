@@ -1,0 +1,116 @@
+<%- include('partials/header', { title }) %>
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">DISCOVER · PARTICIPATE · CONNECT</p>
+            <h1>Upcoming Events</h1>
+            <p class="muted">Browse events and reserve your seat.</p>
+        </div>
+    </section>
+
+    <% if (!events.length) { %>
+
+        <div class="empty">
+            No events have been added yet.
+        </div>
+
+        <% } else { %>
+
+            <div class="event-grid">
+
+                <% events.forEach(event=> { %>
+
+                    <article class="event-card">
+
+                        <div class="event-date">
+                            <%= new Date(event.date).toLocaleString() %>
+                        </div>
+
+                        <h2>
+                            <%= event.title %>
+                        </h2>
+
+                        <p class="description">
+                            <%= event.description || 'No description provided.' %>
+                        </p>
+
+                        <p>
+                            <strong>Venue:</strong>
+                            <%= event.venue %>
+                        </p>
+
+                        <p>
+                            <strong>Available seats:</strong>
+                            <%= event.seatsRemaining %> / <%= event.seatLimit %>
+                        </p>
+
+                        <div class="actions">
+
+                            <a class="button secondary" href="/events/<%= event._id %>">
+                                View Details
+                            </a>
+
+                            <% if (currentUser && currentUser.role==='admin' ) { %>
+
+                                <a class="button secondary" href="/events/admin/<%= event._id %>/edit">
+                                    Edit
+                                </a>
+
+                                <form action="/events/admin/<%= event._id %>/delete" method="POST"
+                                    onsubmit="return confirm('Delete this event and its registrations?')">
+
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                                    <button class="button danger" type="submit">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                                <% } else if (currentUser && myIds.includes(event._id.toString())) { %>
+
+                                    <span class="pill">
+                                        You are registered
+                                    </span>
+
+                                    <% } else if (event.seatsRemaining> 0 && new Date(event.date) >= new Date()) { %>
+
+                                        <% if (currentUser) { %>
+
+                                            <form action="/events/<%= event._id %>/register" method="POST">
+
+                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                                                <button class="button" type="submit">
+                                                    Register Now
+                                                </button>
+
+                                            </form>
+
+                                            <% } else { %>
+
+                                                <a class="button" href="/login">
+                                                    Log in to Register
+                                                </a>
+
+                                                <% } %>
+
+                                                    <% } else { %>
+
+                                                        <span class="pill unavailable">
+                                                            Registration Unavailable
+                                                        </span>
+
+                                                        <% } %>
+
+                        </div>
+
+                    </article>
+
+                    <% }); %>
+
+            </div>
+
+            <% } %>
+
+                <%- include('partials/footer') %>

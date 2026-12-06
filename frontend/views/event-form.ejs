@@ -1,0 +1,114 @@
+<%
+    const formatDateTime = (date) => {
+        if (!date) return '';
+
+        const d = new Date(date);
+        const offset = d.getTimezoneOffset();
+
+        return new Date(d.getTime() - offset * 60000)
+            .toISOString()
+            .slice(0, 16);
+    };
+%>
+
+<%- include('partials/header', { title }) %>
+
+<section class="auth-card wide">
+
+    <h1>
+        <%= event ? 'Update event' : 'Add a new event' %>
+    </h1>
+
+    <% errors.forEach(e => { %>
+        <p class="error">
+            <%= e.msg %>
+        </p>
+    <% }) %>
+
+    <form
+        method="POST"
+        action="<%= event ? '/events/admin/' + event._id + '/update' : '/events/admin' %>"
+        class="stack-form"
+        data-validate
+    >
+
+        <!-- CSRF Security Token -->
+        <input
+            type="hidden"
+            name="_csrf"
+            value="<%= csrfToken %>"
+        >
+
+        <!-- Event Title -->
+        <label>
+            Event title
+
+            <input
+                name="title"
+                required
+                minlength="3"
+                maxlength="100"
+                value="<%= event ? event.title : '' %>"
+            >
+        </label>
+
+        <!-- Event Description -->
+        <label>
+            Description
+
+            <textarea
+                name="description"
+                maxlength="2000"
+                rows="4"
+            ><%= event ? event.description : '' %></textarea>
+        </label>
+
+        <!-- Event Date and Time -->
+        <label>
+            Date and time
+
+            <input
+                type="datetime-local"
+                name="date"
+                required
+                value="<%= event && event.date ? formatDateTime(event.date) : '' %>"
+            >
+        </label>
+
+        <!-- Event Venue -->
+        <label>
+            Venue
+
+            <input
+                name="venue"
+                required
+                minlength="2"
+                maxlength="120"
+                value="<%= event ? event.venue : '' %>"
+            >
+        </label>
+
+        <!-- Seat Limit -->
+        <label>
+            Seat limit
+
+            <input
+                type="number"
+                name="seatLimit"
+                required
+                min="1"
+                max="100000"
+                value="<%= event ? event.seatLimit : 30 %>"
+            >
+        </label>
+
+        <!-- Submit Button -->
+        <button class="button" type="submit">
+            <%= event ? 'Save changes' : 'Create event' %>
+        </button>
+
+    </form>
+
+</section>
+
+<%- include('partials/footer') %>

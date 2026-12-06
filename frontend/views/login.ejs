@@ -1,0 +1,67 @@
+<%- include('partials/header', { title }) %>
+
+    <section class="auth-card">
+
+        <h1>Welcome Back</h1>
+
+        <p class="muted">
+            Log in to manage your event registrations.
+        </p>
+
+
+        <!-- Display Login Errors -->
+        <% if (errors && errors.length> 0) { %>
+
+            <% errors.forEach(e=> { %>
+
+                <p class="error">
+                    <%= e.msg %>
+                </p>
+
+                <% }) %>
+
+                    <% } %>
+
+
+                        <!-- Login Form -->
+                        <form method="POST" action="/login" class="stack-form" data-validate>
+
+                            <!-- CSRF Protection -->
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+
+                            <!-- Email -->
+                            <label>
+                                Email Address
+
+                                <input type="email" name="email" required autocomplete="email"
+                                    placeholder="Enter your email address">
+                            </label>
+
+
+                            <!-- Password -->
+                            <label>
+                                Password
+
+                                <input type="password" name="password" required autocomplete="current-password"
+                                    placeholder="Enter your password">
+                            </label>
+
+
+                            <!-- Submit Button -->
+                            <button class="button" type="submit">
+                                Log In
+                            </button>
+
+                        </form>
+
+
+                        <!-- Registration Link -->
+                        <p>
+                            New here?
+                            <a href="/register">Create an account</a>
+                        </p>
+
+    </section>
+
+    <%- include('partials/footer') %>

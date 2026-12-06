@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= title %> | CIU Event Registration
+  </title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <header class="topbar"><a class="brand" href="/events">CIU Events</a>
+    <nav>
+      <a href="/events">All events</a>
+      <% if (currentUser) { %><a href="/events/my-registrations">My registrations</a>
+        <% } %>
+          <% if (currentUser && currentUser.role==='admin' ) { %>
+            <a href="/events/admin/new">Add event</a>
+            <a href="/events/admin/registrations">View Registrations</a>
+            <% } %>
+              <% if (currentUser) { %><span class="welcome">Hi, <%= currentUser.name %></span>
+                <form class="inline" action="/logout" method="POST"><input type="hidden" name="_csrf"
+                    value="<%= csrfToken %>"><button class="nav-button" type="submit">Log out</button></form>
+                <% } else { %><a href="/login">Log in</a><a href="/register">Sign up</a>
+                  <% } %>
+    </nav>
+  </header>
+  <main class="container">
+    <% if (notice) { %>
+      <div class="notice">
+        <%= notice %>
+      </div>
+      <% } %>

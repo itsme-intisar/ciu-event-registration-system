@@ -1,0 +1,79 @@
+<%- include('partials/header', { title }) %>
+
+    <section class="auth-card">
+
+        <h1>Create your account</h1>
+
+        <p class="muted">
+            Register to reserve seats at CIU events.
+        </p>
+
+        <!-- Display Validation Errors -->
+        <% if (errors && errors.length> 0) { %>
+
+            <% errors.forEach(e=> { %>
+
+                <p class="error">
+                    <%= e.msg %>
+                </p>
+
+                <% }) %>
+
+                    <% } %>
+
+
+                        <!-- Registration Form -->
+                        <form method="POST" action="/register" class="stack-form" data-validate>
+
+                            <!-- CSRF Protection -->
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                            <!-- Full Name -->
+                            <label>
+                                Full Name
+
+                                <input type="text" name="name" required minlength="2" maxlength="60" autocomplete="name"
+                                    placeholder="Enter your full name">
+                            </label>
+
+
+                            <!-- Email -->
+                            <label>
+                                Email Address
+
+                                <input type="email" name="email" required autocomplete="email"
+                                    placeholder="Enter your email address">
+                            </label>
+
+
+                            <!-- Password -->
+                            <label>
+                                Password
+
+                                <input type="password" name="password" required minlength="8"
+                                    autocomplete="new-password" placeholder="Create a password">
+
+                                <small>
+                                    Password must contain at least 8 characters.
+                                </small>
+
+                            </label>
+
+
+                            <!-- Submit Button -->
+                            <button class="button" type="submit">
+                                Create Account
+                            </button>
+
+                        </form>
+
+
+                        <!-- Login Link -->
+                        <p>
+                            Already registered?
+                            <a href="/login">Log in</a>
+                        </p>
+
+    </section>
+
+    <%- include('partials/footer') %>
